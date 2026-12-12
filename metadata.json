@@ -1,0 +1,6 @@
+{
+  "name": "EXAMprep",
+  "description": "AI-powered Medical Laboratory Technician Exam Preparation platform in Hindi and English for MP Group 5, AIIMS CRE, RRB, ESIC, and NHM exams.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

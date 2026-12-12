@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">EXAMprep</string>
+    <string name="app_tagline">Learn Smart | Practice Hard | Crack Your Exam</string>
+    <string name="app_tagline_hi">स्मार्ट सीखें | जमकर अभ्यास करें | परीक्षा पास करें</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="sign_in_subtitle">Sync progress, bookmarks, mock tests, and AI study notes across devices</string>
+    <string name="sign_in_subtitle_hi">अपनी प्रगति, बुकमार्क, मॉक टेस्ट और AI नोट्स को क्लाउड में सुरक्षित रखें</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_syllabus">Syllabus</string>
+    <string name="nav_practice">Practice</string>
+    <string name="nav_ai">AI Tutor</string>
+    <string name="nav_progress">Progress</string>
+</resources>

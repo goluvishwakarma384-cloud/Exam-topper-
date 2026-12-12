@@ -1,0 +1,356 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated student or admin profile storing exam targets, streak, completed chapters, and study goals.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the user." },
+        "displayName": { "type": "string", "description": "User display name." },
+        "email": { "type": "string", "description": "User email address (PII - owner/admin only)." },
+        "role": { "type": "string", "enum": ["student", "admin"], "description": "RBAC display role." },
+        "targetExam": { "type": "string", "description": "Primary target Indian MLT exam code." },
+        "dailyMcqGoal": { "type": "integer", "description": "Daily MCQ practice target." },
+        "dailyStudyMinutes": { "type": "integer", "description": "Daily study minutes target." },
+        "streakDays": { "type": "integer", "description": "Current consecutive study streak in days." },
+        "lastStudyDate": { "type": "string", "description": "Last active study date in YYYY-MM-DD format." },
+        "completedChapterIds": { "type": "array", "description": "Bounded list of completed syllabus chapter IDs." },
+        "totalMcqsAnswered": { "type": "integer", "description": "Total MCQs answered across practice and mock tests." },
+        "totalMcqsCorrect": { "type": "integer", "description": "Total MCQs answered correctly." },
+        "reminderEnabled": { "type": "boolean", "description": "Whether daily revision reminder is enabled." },
+        "reminderTime": { "type": "string", "description": "Preferred daily reminder time (HH:mm)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "role", "targetExam", "dailyMcqGoal", "dailyStudyMinutes", "streakDays", "completedChapterIds", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted RBAC admin registry document keyed by admin UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Admin Firebase Auth UID." },
+        "email": { "type": "string", "description": "Admin email address." },
+        "grantedBy": { "type": "string", "description": "UID of admin who granted access." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." }
+      },
+      "required": ["uid", "email", "grantedBy", "createdAt"]
+    },
+    "Bookmark": {
+      "title": "Bookmark",
+      "description": "User bookmark for a chapter, MCQ, PYQ, flashcard, or diagram.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "itemId": { "type": "string" },
+        "itemType": { "type": "string", "enum": ["chapter", "topic", "mcq", "pyq", "flashcard", "diagram"] },
+        "subjectId": { "type": "string" },
+        "titleEn": { "type": "string" },
+        "titleHi": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "itemId", "itemType", "subjectId", "titleEn", "createdAt"]
+    },
+    "WrongAnswerEntry": {
+      "title": "WrongAnswerEntry",
+      "description": "Tracks questions answered incorrectly for targeted revision in the Wrong Answer Notebook.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "questionId": { "type": "string" },
+        "subjectId": { "type": "string" },
+        "chapterId": { "type": "string" },
+        "questionEn": { "type": "string" },
+        "questionHi": { "type": "string" },
+        "selectedIndex": { "type": "integer" },
+        "correctIndex": { "type": "integer" },
+        "wrongCount": { "type": "integer" },
+        "mastered": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "questionId", "subjectId", "questionEn", "selectedIndex", "correctIndex", "wrongCount", "mastered", "createdAt", "updatedAt"]
+    },
+    "FlashcardProgress": {
+      "title": "FlashcardProgress",
+      "description": "Per-user spaced repetition state for a flashcard.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "cardId": { "type": "string" },
+        "status": { "type": "string", "enum": ["known", "need_revision"] },
+        "repetitions": { "type": "integer" },
+        "intervalDays": { "type": "integer" },
+        "easeFactor": { "type": "number" },
+        "nextReviewEpochMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "cardId", "status", "repetitions", "intervalDays", "easeFactor", "nextReviewEpochMs", "createdAt", "updatedAt"]
+    },
+    "TestAttempt": {
+      "title": "TestAttempt",
+      "description": "Record of a completed MCQ practice or timed Mock Test attempt.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "examCode": { "type": "string" },
+        "mode": { "type": "string", "enum": ["practice", "mock", "pyq"] },
+        "totalQuestions": { "type": "integer" },
+        "attempted": { "type": "integer" },
+        "correct": { "type": "integer" },
+        "wrong": { "type": "integer" },
+        "score": { "type": "number" },
+        "maxScore": { "type": "number" },
+        "accuracyPercent": { "type": "number" },
+        "negativeMarking": { "type": "number" },
+        "durationSec": { "type": "integer" },
+        "subjectAccuracy": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "examCode", "mode", "totalQuestions", "attempted", "correct", "wrong", "score", "maxScore", "accuracyPercent", "negativeMarking", "durationSec", "createdAt"]
+    },
+    "TimetableSlot": {
+      "title": "TimetableSlot",
+      "description": "Personal study schedule slot for a student.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dayOfWeek": { "type": "string" },
+        "timeSlot": { "type": "string" },
+        "subjectId": { "type": "string" },
+        "topicTitle": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dayOfWeek", "timeSlot", "subjectId", "topicTitle", "completed", "createdAt", "updatedAt"]
+    },
+    "SyllabusSubject": {
+      "title": "SyllabusSubject",
+      "description": "Admin-managed syllabus subject in the Subject -> Chapter -> Topic -> Subtopic hierarchy.",
+      "type": "object",
+      "properties": {
+        "nameEn": { "type": "string" },
+        "nameHi": { "type": "string" },
+        "category": { "type": "string" },
+        "weightageHint": { "type": "string" },
+        "iconName": { "type": "string" },
+        "orderIndex": { "type": "integer" },
+        "examCodes": { "type": "array" },
+        "syllabusScope": { "type": "string", "enum": ["common_mlt", "exam_specific", "general_aptitude"] },
+        "verificationStatus": { "type": "string", "enum": ["official_verified", "unverified_standard"] },
+        "sourceName": { "type": "string" },
+        "examYear": { "type": "integer" },
+        "published": { "type": "boolean" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["nameEn", "nameHi", "category", "published", "createdBy", "createdAt", "updatedAt"]
+    },
+    "SyllabusChapter": {
+      "title": "SyllabusChapter",
+      "description": "Admin-managed bilingual syllabus chapter stored in Firestore with exam tags and source verification metadata.",
+      "type": "object",
+      "properties": {
+        "subjectId": { "type": "string" },
+        "unitName": { "type": "string" },
+        "orderIndex": { "type": "integer" },
+        "titleEn": { "type": "string" },
+        "titleHi": { "type": "string" },
+        "summaryEn": { "type": "string" },
+        "summaryHi": { "type": "string" },
+        "principleEn": { "type": "string" },
+        "principleHi": { "type": "string" },
+        "procedureEn": { "type": "string" },
+        "procedureHi": { "type": "string" },
+        "normalRanges": { "type": "array" },
+        "tableHeaders": { "type": "array" },
+        "tableRows": { "type": "array" },
+        "flowchartSteps": { "type": "array" },
+        "peripheralSmearEn": { "type": "string" },
+        "peripheralSmearHi": { "type": "string" },
+        "highYieldPointsEn": { "type": "array" },
+        "highYieldPointsHi": { "type": "array" },
+        "revisionNotesEn": { "type": "array" },
+        "revisionNotesHi": { "type": "array" },
+        "examCodes": { "type": "array" },
+        "syllabusScope": { "type": "string", "enum": ["common_mlt", "exam_specific", "general_aptitude"] },
+        "verificationStatus": { "type": "string", "enum": ["official_verified", "unverified_standard"] },
+        "sourceName": { "type": "string" },
+        "sourceYear": { "type": "integer" },
+        "pdfNotesUrl": { "type": "string" },
+        "published": { "type": "boolean" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["subjectId", "titleEn", "titleHi", "summaryEn", "summaryHi", "published", "createdBy", "createdAt", "updatedAt"]
+    },
+    "SyllabusTopic": {
+      "title": "SyllabusTopic",
+      "description": "Topic and subtopics stored under /chapters/{chapterId}/topics/{topicId}.",
+      "type": "object",
+      "properties": {
+        "chapterId": { "type": "string" },
+        "orderIndex": { "type": "integer" },
+        "titleEn": { "type": "string" },
+        "titleHi": { "type": "string" },
+        "summaryEn": { "type": "string" },
+        "summaryHi": { "type": "string" },
+        "subtopics": { "type": "array" },
+        "published": { "type": "boolean" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["chapterId", "titleEn", "titleHi", "published", "createdBy", "createdAt", "updatedAt"]
+    },
+    "QuestionItem": {
+      "title": "QuestionItem",
+      "description": "Admin-managed bilingual MCQ or PYQ item with verification status and source.",
+      "type": "object",
+      "properties": {
+        "subjectId": { "type": "string" },
+        "chapterId": { "type": "string" },
+        "examCode": { "type": "string" },
+        "examYear": { "type": "integer" },
+        "verificationStatus": { "type": "string", "enum": ["verified_pyq", "memory_based", "practice_bank"] },
+        "sourceLabel": { "type": "string" },
+        "difficulty": { "type": "string", "enum": ["easy", "moderate", "hard", "exam_level"] },
+        "questionEn": { "type": "string" },
+        "questionHi": { "type": "string" },
+        "optionsEn": { "type": "array" },
+        "optionsHi": { "type": "array" },
+        "correctIndex": { "type": "integer" },
+        "explanationEn": { "type": "string" },
+        "explanationHi": { "type": "string" },
+        "optionNotesEn": { "type": "array" },
+        "published": { "type": "boolean" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["subjectId", "examCode", "verificationStatus", "difficulty", "questionEn", "questionHi", "optionsEn", "optionsHi", "correctIndex", "explanationEn", "explanationHi", "published", "createdBy", "createdAt", "updatedAt"]
+    },
+    "FlashcardItem": {
+      "title": "FlashcardItem",
+      "description": "Admin-managed bilingual flashcard item.",
+      "type": "object",
+      "properties": {
+        "subjectId": { "type": "string" },
+        "category": { "type": "string" },
+        "frontEn": { "type": "string" },
+        "frontHi": { "type": "string" },
+        "backEn": { "type": "string" },
+        "backHi": { "type": "string" },
+        "clinicalPearl": { "type": "string" },
+        "published": { "type": "boolean" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["subjectId", "category", "frontEn", "frontHi", "backEn", "backHi", "published", "createdBy", "createdAt", "updatedAt"]
+    },
+    "DiagramItem": {
+      "title": "DiagramItem",
+      "description": "Admin-managed illustrated diagram or flowchart linked to Subject -> Chapter -> Topic.",
+      "type": "object",
+      "properties": {
+        "subjectId": { "type": "string" },
+        "chapterId": { "type": "string" },
+        "topicId": { "type": "string" },
+        "titleEn": { "type": "string" },
+        "titleHi": { "type": "string" },
+        "category": { "type": "string" },
+        "captionEn": { "type": "string" },
+        "captionHi": { "type": "string" },
+        "visualKey": { "type": "string" },
+        "explanationEn": { "type": "string" },
+        "explanationHi": { "type": "string" },
+        "labels": { "type": "array" },
+        "flowSteps": { "type": "array" },
+        "mcqIds": { "type": "array" },
+        "published": { "type": "boolean" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["subjectId", "titleEn", "titleHi", "category", "explanationEn", "explanationHi", "labels", "published", "createdBy", "createdAt", "updatedAt"]
+    },
+    "ExamScore": {
+      "title": "ExamScore",
+      "description": "Published mock test score used strictly for real peer rank and percentile computation.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "examCode": { "type": "string" },
+        "score": { "type": "number" },
+        "maxScore": { "type": "number" },
+        "accuracyPercent": { "type": "number" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "examCode", "score", "maxScore", "accuracyPercent", "published", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated user profile and study targets."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted RBAC admin registry."
+    },
+    "/users/{userId}/bookmarks/{bookmarkId}": {
+      "schema": { "$ref": "#/entities/Bookmark" },
+      "description": "User bookmarks subcollection."
+    },
+    "/users/{userId}/wrongAnswers/{questionId}": {
+      "schema": { "$ref": "#/entities/WrongAnswerEntry" },
+      "description": "User wrong answer notebook subcollection."
+    },
+    "/users/{userId}/flashcardProgress/{cardId}": {
+      "schema": { "$ref": "#/entities/FlashcardProgress" },
+      "description": "User spaced repetition progress per flashcard."
+    },
+    "/users/{userId}/testAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/TestAttempt" },
+      "description": "User completed MCQ and mock test attempts."
+    },
+    "/users/{userId}/timetable/{slotId}": {
+      "schema": { "$ref": "#/entities/TimetableSlot" },
+      "description": "User personal study timetable slots."
+    },
+    "/subjects/{subjectId}": {
+      "schema": { "$ref": "#/entities/SyllabusSubject" },
+      "description": "Admin-managed syllabus subjects."
+    },
+    "/chapters/{chapterId}": {
+      "schema": { "$ref": "#/entities/SyllabusChapter" },
+      "description": "Admin-managed syllabus chapters."
+    },
+    "/chapters/{chapterId}/topics/{topicId}": {
+      "schema": { "$ref": "#/entities/SyllabusTopic" },
+      "description": "Admin-managed syllabus topics and subtopics under each chapter."
+    },
+    "/questions/{questionId}": {
+      "schema": { "$ref": "#/entities/QuestionItem" },
+      "description": "Admin-managed MCQ and PYQ question bank."
+    },
+    "/flashcards/{cardId}": {
+      "schema": { "$ref": "#/entities/FlashcardItem" },
+      "description": "Admin-managed flashcards."
+    },
+    "/diagrams/{diagramId}": {
+      "schema": { "$ref": "#/entities/DiagramItem" },
+      "description": "Admin-managed diagrams and flowcharts."
+    },
+    "/examScores/{scoreId}": {
+      "schema": { "$ref": "#/entities/ExamScore" },
+      "description": "Mock test scores for real peer rank/percentile comparisons."
+    }
+  }
+}

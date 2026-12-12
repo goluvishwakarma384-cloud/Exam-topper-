@@ -1,0 +1,615 @@
+package com.example.data.curriculum
+
+import com.example.data.model.DifficultyLevel
+import com.example.data.model.QuestionItem
+import com.example.data.model.VerificationStatus
+
+/**
+ * Curated bilingual question bank for Indian Government MLT exams.
+ * INTEGRITY POLICY: Bundled questions are strictly labeled as MEMORY_BASED (Exam Pattern)
+ * or PRACTICE_BANK. Official Verified PYQs are never fabricated; admins can add & verify
+ * official question papers with exact source citations via the Admin Panel.
+ */
+object QuestionBankSeedData {
+
+    val questions: List<QuestionItem> = listOf(
+        QuestionItem(
+            id = "q_heme_01",
+            subjectId = "hematology",
+            chapterId = "heme_cbc_anticoagulants",
+            examCode = "MP_GROUP_5",
+            examYear = 2023,
+            verificationStatus = VerificationStatus.MEMORY_BASED,
+            sourceLabel = "MP Group 5 Pattern • Memory-Based Recall",
+            difficulty = DifficultyLevel.EASY,
+            questionEn = "Which anticoagulant is preferred for routine Complete Blood Count (CBC) and peripheral blood smear?",
+            questionHi = "नियमित कम्प्लीट ब्लड काउंट (CBC) और पेरिफेरल ब्लड स्मीयर के लिए कौन सा एंटीकोआगुलेंट सर्वोत्तम है?",
+            optionsEn = listOf("K2 / K3 EDTA", "Sodium Fluoride", "3.2% Sodium Citrate", "Lithium Heparin"),
+            optionsHi = listOf("K2 / K3 EDTA", "सोडियम फ्लोराइड", "3.2% सोडियम सिट्रेट", "लिथियम हेपरिन"),
+            correctIndex = 0,
+            explanationEn = "K2/K3 EDTA (1.5 mg/mL) preserves RBC/WBC morphology and prevents platelet clumping best for CBC.",
+            explanationHi = "K2/K3 EDTA (1.5 mg/mL) रक्त कोशिकाओं की आकृति को सर्वोत्तम रूप से सुरक्षित रखता है और प्लेटलेट क्लम्पिंग रोकता है।",
+            optionNotesEn = listOf(
+                "A (Correct): Standard ICSH anticoagulant for CBC; chelates Ca2+.",
+                "B: Used for blood glucose estimation (inhibits enolase).",
+                "C: Used in 1:9 ratio for coagulation studies (PT/aPTT).",
+                "D: Causes bluish background staining on smears; used for ABG/chemistry."
+            )
+        ),
+        QuestionItem(
+            id = "q_heme_02",
+            subjectId = "hematology",
+            chapterId = "heme_cbc_anticoagulants",
+            examCode = "AIIMS_CRE",
+            examYear = 2023,
+            verificationStatus = VerificationStatus.MEMORY_BASED,
+            sourceLabel = "AIIMS CRE Pattern • Memory-Based Recall",
+            difficulty = DifficultyLevel.MODERATE,
+            questionEn = "Cyanmethemoglobin (Drabkin's) method measures all forms of hemoglobin EXCEPT:",
+            questionHi = "साइनमेटहीमोग्लोबिन (ड्रेबकिन्स) विधि निम्नलिखित में से किसको छोड़कर हीमोग्लोबिन के सभी रूपों को मापती है?",
+            optionsEn = listOf("Oxyhemoglobin", "Carboxyhemoglobin", "Methemoglobin", "Sulfhemoglobin"),
+            optionsHi = listOf("ऑक्सीहीमोग्लोबिन", "कार्बोक्सीहीमोग्लोबिन", "मेटहीमोग्लोबिन", "सल्फहीमोग्लोबिन"),
+            correctIndex = 3,
+            explanationEn = "Drabkin's reagent converts Hb, HbO2, HbCO, and MetHb to cyanmethemoglobin at 540 nm, but CANNOT convert Sulfhemoglobin.",
+            explanationHi = "ड्रेबकिन्स रिएजेंट सल्फहीमोग्लोबिन को साइनमेटहीमोग्लोबिन में परिवर्तित नहीं कर सकता।",
+            optionNotesEn = listOf(
+                "A: Converted to cyanmethemoglobin.",
+                "B: Converted slowly (~15 min) to cyanmethemoglobin.",
+                "C: Directly converted by KCN.",
+                "D (Correct): Sulfhemoglobin cannot be converted by Drabkin's reagent."
+            )
+        ),
+        QuestionItem(
+            id = "q_heme_03",
+            subjectId = "hematology",
+            chapterId = "heme_anemias_coagulation",
+            examCode = "RRB_LAB_TECH",
+            examYear = 2019,
+            verificationStatus = VerificationStatus.MEMORY_BASED,
+            sourceLabel = "RRB Paramedical Pattern • Memory-Based",
+            difficulty = DifficultyLevel.MODERATE,
+            questionEn = "Which blood-to-anticoagulant ratio is required for Prothrombin Time (PT) using 3.2% trisodium citrate?",
+            questionHi = "3.2% ट्राइसोडियम सिट्रेट का उपयोग कर प्रोथ्रॉम्बिन टाइम (PT) के लिए एंटीकोआगुलेंट व रक्त का सही अनुपात क्या है?",
+            optionsEn = listOf("1 : 4", "1 : 9", "1 : 1", "1 : 19"),
+            optionsHi = listOf("1 : 4", "1 : 9", "1 : 1", "1 : 19"),
+            correctIndex = 1,
+            explanationEn = "Coagulation tests (PT, aPTT) strictly require 1 part 3.2% trisodium citrate to 9 parts whole blood (light blue cap).",
+            explanationHi = "PT/aPTT कोआगुलेशन जांच के लिए 1 भाग 3.2% सोडियम सिट्रेट और 9 भाग रक्त (1:9) अनिवार्य है।",
+            optionNotesEn = listOf(
+                "A: 1:4 is used for Westergren ESR (3.8% citrate).",
+                "B (Correct): 1:9 ratio is mandatory for accurate PT/aPTT.",
+                "C: Incorrect; causes extreme dilution.",
+                "D: Incorrect; causes sample clotting."
+            )
+        ),
+        QuestionItem(
+            id = "q_heme_04",
+            subjectId = "hematology",
+            chapterId = "heme_anemias_coagulation",
+            examCode = "ESIC_MLT",
+            examYear = 2022,
+            verificationStatus = VerificationStatus.MEMORY_BASED,
+            sourceLabel = "ESIC Exam Pattern • Memory-Based",
+            difficulty = DifficultyLevel.HARD,
+            questionEn = "Hypersegmented neutrophils (with >5 nuclear lobes) on a peripheral smear are classically seen in:",
+            questionHi = "पेरिफेरल स्मीयर में हाइपरसेगमेंटेड न्यूट्रोफिल (>5 लोब्स) मुख्य रूप से किसमें देखे जाते हैं?",
+            optionsEn = listOf("Iron deficiency anemia", "Megaloblastic anemia", "Thalassemia major", "Sickle cell anemia"),
+            optionsHi = listOf("आयरन की कमी से एनीमिया", "मेगालोब्लास्टिक एनीमिया", "थैलेसीमिया मेजर", "सिकल सेल एनीमिया"),
+            correctIndex = 1,
+            explanationEn = "Vitamin B12 or Folate deficiency impairs DNA synthesis, causing macro-ovalocytes and hypersegmented neutrophils.",
+            explanationHi = "विटामिन B12 या फोलिक एसिड की कमी से DNA संश्लेषण प्रभावित होता है जिससे मेगालोब्लास्टिक एनीमिया में हाइपरसेगमेंटेड न्यूट्रोफिल दिखते हैं।",
+            optionNotesEn = listOf(
+                "A: Shows microcytic hypochromic RBCs and pencil cells.",
+                "B (Correct): Classic peripheral smear hallmark of Megaloblastic anemia.",
+                "C: Shows target cells and nucleated RBCs.",
+                "D: Shows sickle-shaped drepanocytes."
+            )
+        ),
+        QuestionItem(
+            id = "q_biochem_01",
+            subjectId = "clinical_biochemistry",
+            chapterId = "biochem_glucose_lft_kft",
+            examCode = "MP_GROUP_5",
+            examYear = 2023,
+            verificationStatus = VerificationStatus.MEMORY_BASED,
+            sourceLabel = "MP Group 5 Pattern • Memory-Based Recall",
+            difficulty = DifficultyLevel.EASY,
+            questionEn = "Sodium Fluoride preserves blood glucose by inhibiting which enzyme of glycolysis?",
+            questionHi = "सोडियम फ्लोराइड ग्लाइकोलाइसिस के किस एंजाइम को रोककर ब्लड ग्लूकोज को सुरक्षित रखता है?",
+            optionsEn = listOf("Hexokinase", "Phosphofructokinase", "Enolase", "Pyruvate kinase"),
+            optionsHi = listOf("हेक्सोकाइनेज", "फॉस्फोफ्रक्टोकाइनेज", "एनोलेज", "पायरुवेट काइनेज"),
+            correctIndex = 2,
+            explanationEn = "Fluoride ions form a magnesium-fluorophosphate complex that inhibits Enolase, halting glucose consumption by RBCs.",
+            explanationHi = "फ्लोराइड आयन एनोलेज एंजाइम को अवरुद्ध करते हैं जिससे RBCs ग्लूकोज का उपयोग नहीं कर पातीं।",
+            optionNotesEn = listOf(
+                "A: First enzyme of glycolysis; not directly inhibited by NaF.",
+                "B: Rate-limiting enzyme of glycolysis; not the NaF target.",
+                "C (Correct): Enolase converts 2-phosphoglycerate to PEP and is inhibited by NaF.",
+                "D: Last step of glycolysis."
+            )
+        ),
+        QuestionItem(
+            id = "q_biochem_02",
+            subjectId = "clinical_biochemistry",
+            chapterId = "biochem_glucose_lft_kft",
+            examCode = "AIIMS_CRE",
+            examYear = 2023,
+            verificationStatus = VerificationStatus.MEMORY_BASED,
+            sourceLabel = "AIIMS CRE Pattern • Memory-Based Recall",
+            difficulty = DifficultyLevel.MODERATE,
+            questionEn = "Which method is used for Serum Creatinine estimation using alkaline picrate reagent?",
+            questionHi = "क्षारीय पिक्रेट रिएजेंट का उपयोग करके सीरम क्रिएटिनिन मापन की विधि कौन सी है?",
+            optionsEn = listOf("Biuret method", "Jaffe's method", "Diacetyl monoxime (DAM)", "Uricase method"),
+            optionsHi = listOf("बायूरेट विधि", "जाफे विधि", "डायएसिटिल मोनोऑक्साइम (DAM)", "यूरिकेज विधि"),
+            correctIndex = 1,
+            explanationEn = "Jaffe's reaction forms an orange-red creatinine-picrate complex in alkaline medium, read at 520 nm.",
+            explanationHi = "जाफे अभिक्रिया में क्षारीय माध्यम में क्रिएटिनिन पिक्रेट के साथ नारंगी-लाल रंग बनाता है (520 nm)।",
+            optionNotesEn = listOf(
+                "A: Used for Total Serum Protein.",
+                "B (Correct): Classic kinetic/end-point method for Creatinine.",
+                "C: Used for Blood Urea estimation.",
+                "D: Used for Serum Uric Acid estimation."
+            )
+        ),
+        QuestionItem(
+            id = "q_biochem_03",
+            subjectId = "clinical_biochemistry",
+            chapterId = "biochem_enzymes_lipids_electrolytes",
+            examCode = "ESIC_MLT",
+            examYear = 2023,
+            verificationStatus = VerificationStatus.PRACTICE_BANK,
+            sourceLabel = "EXAMprep High-Yield Practice Bank",
+            difficulty = DifficultyLevel.EXAM_LEVEL,
+            questionEn = "According to the Friedewald equation, LDL-cholesterol CANNOT be accurately calculated when serum triglycerides exceed:",
+            questionHi = "फ्राइडवाल्ड सूत्र के अनुसार, सीरम ट्राइग्लिसराइड्स किस स्तर से अधिक होने पर LDL की सही गणना नहीं की जा सकती?",
+            optionsEn = listOf("150 mg/dL", "200 mg/dL", "400 mg/dL", "600 mg/dL"),
+            optionsHi = listOf("150 mg/dL", "200 mg/dL", "400 mg/dL", "600 mg/dL"),
+            correctIndex = 2,
+            explanationEn = "When TG >= 400 mg/dL, VLDL estimation as TG/5 becomes invalid; a direct homogeneous LDL assay must be used.",
+            explanationHi = "जब TG >= 400 mg/dL हो तो TG/5 से VLDL की गणना गलत हो जाती है, अतः डायरेक्ट LDL विधि उपयोग की जाती है।",
+            optionNotesEn = listOf(
+                "A: Normal upper limit of fasting TG.",
+                "B: Borderline high TG; formula still applies.",
+                "C (Correct): Cutoff for Friedewald formula validity.",
+                "D: Way above cutoff."
+            )
+        ),
+        QuestionItem(
+            id = "q_biochem_04",
+            subjectId = "clinical_biochemistry",
+            chapterId = "biochem_enzymes_lipids_electrolytes",
+            examCode = "AIIMS_CRE",
+            examYear = 2024,
+            verificationStatus = VerificationStatus.PRACTICE_BANK,
+            sourceLabel = "EXAMprep High-Yield Practice Bank",
+            difficulty = DifficultyLevel.HARD,
+            questionEn = "Which analyte shows the MOST marked false elevation in a hemolyzed serum sample?",
+            questionHi = "हीमोलाइज्ड सीरम सैंपल में किस तत्व का स्तर सबसे अधिक गलत रूप से बढ़ा हुआ (Pseudoelevation) आता है?",
+            optionsEn = listOf("Sodium (Na+)", "Potassium (K+)", "Chloride (Cl-)", "Glucose"),
+            optionsHi = listOf("सोडियम (Na+)", "पोटैशियम (K+)", "क्लोराइड (Cl-)", "ग्लूकोज"),
+            correctIndex = 1,
+            explanationEn = "Intracellular K+ concentration in RBCs is ~25 times higher than plasma; RBC lysis releases huge amounts of K+ and LDH.",
+            explanationHi = "RBC के अंदर पोटैशियम (K+) की सांद्रता प्लाज्मा से ~25 गुना अधिक होती है, अतः हीमोलाइसिस से K+ तेजी से बढ़ जाता है।",
+            optionNotesEn = listOf(
+                "A: Extracellular cation; slightly diluted in hemolysis.",
+                "B (Correct): Major intracellular cation; causes pseudohyperkalemia.",
+                "C: Primarily extracellular anion.",
+                "D: Not elevated by hemolysis."
+            )
+        ),
+        QuestionItem(
+            id = "q_clinpath_01",
+            subjectId = "clinical_pathology",
+            chapterId = "clinpath_urine_bodyfluids",
+            examCode = "MP_GROUP_5",
+            examYear = 2022,
+            verificationStatus = VerificationStatus.MEMORY_BASED,
+            sourceLabel = "MP Group 5 Pattern • Memory-Based Recall",
+            difficulty = DifficultyLevel.EASY,
+            questionEn = "Rothera's test in urine is performed to detect:",
+            questionHi = "मूत्र में रोथेरा परीक्षण (Rothera's test) किसकी पहचान के लिए किया जाता है?",
+            optionsEn = listOf("Bile salts", "Ketone bodies", "Reducing sugars", "Albumin"),
+            optionsHi = listOf("पित्त लवण (Bile salts)", "कीटोन बॉडीज", "रिड्यूसिंग शुगर", "एल्ब्यूमिन"),
+            correctIndex = 1,
+            explanationEn = "Rothera's nitroprusside test detects acetone and acetoacetic acid (ketone bodies) producing a purple ring.",
+            explanationHi = "रोथेरा टेस्ट मूत्र में कीटोन बॉडीज (एसीटोन व एसीटोएसिटिक एसिड) की जांच करता है और बैंगनी वलय बनाता है।",
+            optionNotesEn = listOf(
+                "A: Detected by Hay's sulfur powder test.",
+                "B (Correct): Rothera's test detects ketone bodies (DKA, starvation).",
+                "C: Detected by Benedict's test.",
+                "D: Detected by Heat & Acetic acid or Sulfosalicylic acid test."
+            )
+        ),
+        QuestionItem(
+            id = "q_clinpath_02",
+            subjectId = "clinical_pathology",
+            chapterId = "clinpath_urine_bodyfluids",
+            examCode = "RRB_LAB_TECH",
+            examYear = 2019,
+            verificationStatus = VerificationStatus.MEMORY_BASED,
+            sourceLabel = "RRB Paramedical Pattern • Memory-Based",
+            difficulty = DifficultyLevel.MODERATE,
+            questionEn = "Bence-Jones proteins in urine are characteristically found in:",
+            questionHi = "मूत्र में बेंस-जोन्स प्रोटीन मुख्य रूप से किस रोग में पाए जाते हैं?",
+            optionsEn = listOf("Diabetes mellitus", "Multiple myeloma", "Nephrotic syndrome", "Obstructive jaundice"),
+            optionsHi = listOf("मधुमेह", "मल्टीपल मायलोमा", "नेफ्रोटिक सिंड्रोम", "ऑब्सट्रक्टिव पीलिया"),
+            correctIndex = 1,
+            explanationEn = "Bence-Jones proteins are monoclonal immunoglobulin light chains (kappa/lambda) excreted in Multiple Myeloma; precipitate at 40-60 C and dissolve at 100 C.",
+            explanationHi = "बेंस-जोन्स प्रोटीन मल्टीपल मायलोमा में मूत्र में उत्सर्जित लाइट चेन प्रोटीन हैं जो 40-60 C पर जमते और 100 C पर घुल जाते हैं।",
+            optionNotesEn = listOf(
+                "A: Shows glycosuria/ketonuria.",
+                "B (Correct): Classic urine finding in Multiple Myeloma.",
+                "C: Heavy albuminuria and oval fat bodies.",
+                "D: Shows bilirubinuria."
+            )
+        ),
+        QuestionItem(
+            id = "q_micro_01",
+            subjectId = "medical_microbiology",
+            chapterId = "micro_sterilization_staining_media",
+            examCode = "MP_GROUP_5",
+            examYear = 2023,
+            verificationStatus = VerificationStatus.MEMORY_BASED,
+            sourceLabel = "MP Group 5 Pattern • Memory-Based Recall",
+            difficulty = DifficultyLevel.EASY,
+            questionEn = "Which biological indicator is used to verify sterilization efficacy of an Autoclave?",
+            questionHi = "ऑटोक्लेव के स्टरलाइजेशन की जांच के लिए किस जैविक संकेतक (Biological indicator) का उपयोग किया जाता है?",
+            optionsEn = listOf("Bacillus atrophaeus", "Geobacillus stearothermophilus", "Staphylococcus aureus", "Clostridium tetani"),
+            optionsHi = listOf("बैसिलस एट्रोफियस", "जियोबैसिलस स्टीयरोथर्मोफिलस", "स्टैफिलोकोकस ऑरियस", "क्लॉस्ट्रिडियम टिटैनी"),
+            correctIndex = 1,
+            explanationEn = "Spores of Geobacillus stearothermophilus are highly heat-resistant and serve as the gold-standard biological control for moist-heat autoclaves.",
+            explanationHi = "जियोबैसिलस स्टीयरोथर्मोफिलस के स्पोर्स ऑटोक्लेव (नम ऊष्मा) के लिए मानक जैविक संकेतक हैं।",
+            optionNotesEn = listOf(
+                "A: Used for Hot Air Oven (Dry heat) and EtO sterilization.",
+                "B (Correct): Standard biological control for steam Autoclave.",
+                "C: Vegetative bacteria; not a spore control.",
+                "D: Pathogenic anaerobe; not used for routine autoclave strips."
+            )
+        ),
+        QuestionItem(
+            id = "q_micro_02",
+            subjectId = "medical_microbiology",
+            chapterId = "micro_sterilization_staining_media",
+            examCode = "AIIMS_CRE",
+            examYear = 2023,
+            verificationStatus = VerificationStatus.MEMORY_BASED,
+            sourceLabel = "AIIMS CRE Pattern • Memory-Based Recall",
+            difficulty = DifficultyLevel.MODERATE,
+            questionEn = "In Ziehl-Neelsen staining for Mycobacterium tuberculosis, the decolorizing agent used is:",
+            questionHi = "माइकोबैक्टीरियम ट्यूबरकुलोसिस के लिए ज़ील-नीलसन (ZN) स्टेनिंग में कौन सा डीकलराइजर उपयोग होता है?",
+            optionsEn = listOf("Acetone-Alcohol", "20% Sulfuric Acid (H2SO4)", "5% Sulfuric Acid", "1% Hydrochloric Acid"),
+            optionsHi = listOf("एसीटोन-अल्कोहल", "20% सल्फ्यूरिक एसिड (H2SO4)", "5% सल्फ्यूरिक एसिड", "1% हाइड्रोक्लोरिक एसिड"),
+            correctIndex = 1,
+            explanationEn = "M. tuberculosis is strongly acid-fast due to mycolic acid in its cell wall and requires 20% H2SO4 (or 25% H2SO4 in NTEP guidelines).",
+            explanationHi = "M. tuberculosis के लिए 20% H2SO4 का उपयोग होता है, जबकि M. leprae के लिए 5% H2SO4 का।",
+            optionNotesEn = listOf(
+                "A: Decolorizer for Gram staining.",
+                "B (Correct): Standard decolorizer for M. tuberculosis AFB smear.",
+                "C: Used for Mycobacterium leprae.",
+                "D: Used for Cryptosporidium/Nocardia (weakly acid-fast)."
+            )
+        ),
+        QuestionItem(
+            id = "q_micro_03",
+            subjectId = "medical_microbiology",
+            chapterId = "micro_sterilization_staining_media",
+            examCode = "NHM_STATE",
+            examYear = 2023,
+            verificationStatus = VerificationStatus.PRACTICE_BANK,
+            sourceLabel = "EXAMprep High-Yield Practice Bank",
+            difficulty = DifficultyLevel.MODERATE,
+            questionEn = "Which selective culture medium is used for the isolation of Vibrio cholerae?",
+            questionHi = "विब्रियो कॉलेरी (Vibrio cholerae) के आइसोलेशन के लिए कौन सा सेलेक्टिव कल्चर मीडिया उपयोग किया जाता है?",
+            optionsEn = listOf("Lowenstein-Jensen medium", "TCBS agar", "Sabouraud Dextrose agar", "Tellurite Blood agar"),
+            optionsHi = listOf("लोवेनस्टीन-जेन्सेन मीडिया", "TCBS आगर", "सबौरोड डेक्सट्रोज आगर", "टेल्यूराइट ब्लड आगर"),
+            correctIndex = 1,
+            explanationEn = "TCBS (Thiosulfate Citrate Bile Salts Sucrose) agar yields characteristic flat yellow sucrose-fermenting colonies of Vibrio cholerae.",
+            explanationHi = "TCBS आगर पर विब्रियो कॉलेरी सुक्रोज फर्मेंटेशन के कारण पीली कॉलोनी बनाता है।",
+            optionNotesEn = listOf(
+                "A: Used for Mycobacterium tuberculosis.",
+                "B (Correct): Selective medium for Vibrio cholerae (yellow colonies).",
+                "C: Used for Fungi.",
+                "D: Used for Corynebacterium diphtheriae."
+            )
+        ),
+        QuestionItem(
+            id = "q_histo_01",
+            subjectId = "histopathology_cytology",
+            chapterId = "histo_tissue_processing_stains",
+            examCode = "AIIMS_CRE",
+            examYear = 2023,
+            verificationStatus = VerificationStatus.MEMORY_BASED,
+            sourceLabel = "AIIMS CRE Pattern • Memory-Based Recall",
+            difficulty = DifficultyLevel.EASY,
+            questionEn = "Which chemical is most commonly used as a clearing agent (dealcoholization) in routine tissue processing?",
+            questionHi = "नियमित टिश्यू प्रोसेसिंग में क्लियरिंग एजेंट के रूप में सबसे अधिक किस रसायन का उपयोग किया जाता है?",
+            optionsEn = listOf("10% Formalin", "Xylene", "Ethanol", "Paraffin wax"),
+            optionsHi = listOf("10% फॉर्मेलिन", "जाइलीन (Xylene)", "एथेनॉल", "पैराफिन वैक्स"),
+            correctIndex = 1,
+            explanationEn = "Xylene is miscible with both absolute alcohol and molten paraffin wax, making tissue translucent during clearing.",
+            explanationHi = "जाइलीन अल्कोहल और पैराफिन मोम दोनों में घुलनशील है और टिश्यू को पारदर्शी बनाता है।",
+            optionNotesEn = listOf(
+                "A: Routine fixative.",
+                "B (Correct): Standard clearing agent.",
+                "C: Dehydrating agent.",
+                "D: Embedding / impregnation medium."
+            )
+        ),
+        QuestionItem(
+            id = "q_immuno_01",
+            subjectId = "immunology_serology",
+            chapterId = "immuno_ab_elisa_serology",
+            examCode = "MP_GROUP_5",
+            examYear = 2023,
+            verificationStatus = VerificationStatus.MEMORY_BASED,
+            sourceLabel = "MP Group 5 Pattern • Memory-Based Recall",
+            difficulty = DifficultyLevel.EASY,
+            questionEn = "Which immunoglobulin is the ONLY class capable of crossing the human placenta?",
+            questionHi = "कौन सा इम्यूनोग्लोबुलिन एकमात्र वर्ग है जो मानव प्लेसेंटा (अपरा) को पार कर सकता है?",
+            optionsEn = listOf("IgA", "IgM", "IgG", "IgE"),
+            optionsHi = listOf("IgA", "IgM", "IgG", "IgE"),
+            correctIndex = 2,
+            explanationEn = "IgG crosses the placenta via FcRn receptors, providing natural passive immunity to the newborn.",
+            explanationHi = "IgG प्लेसेंटा को पार करके नवजात शिशु को प्राकृतिक निष्क्रिय प्रतिरक्षा प्रदान करता है।",
+            optionNotesEn = listOf(
+                "A: Transferred via breast milk (colostrum), not placenta.",
+                "B: Large pentamer; cannot cross placenta.",
+                "C (Correct): Monomer IgG crosses the placenta.",
+                "D: Mediates Type I allergic reactions."
+            )
+        ),
+        QuestionItem(
+            id = "q_bb_01",
+            subjectId = "blood_banking",
+            chapterId = "bb_abo_rh_crossmatch",
+            examCode = "RRB_LAB_TECH",
+            examYear = 2019,
+            verificationStatus = VerificationStatus.MEMORY_BASED,
+            sourceLabel = "RRB Paramedical Pattern • Memory-Based",
+            difficulty = DifficultyLevel.EASY,
+            questionEn = "What is the recommended storage temperature and shelf life for Platelet Concentrate?",
+            questionHi = "प्लेटलेट कंसंट्रेट के लिए अनुशंसित स्टोरेज तापमान और शेल्फ लाइफ क्या है?",
+            optionsEn = listOf("2-6 C for 35 days", "20-24 C with continuous agitation for 5 days", "-30 C for 1 year", "2-6 C for 42 days"),
+            optionsHi = listOf("2-6 C पर 35 दिन", "20-24 C पर लगातार हिलाते हुए 5 दिन", "-30 C पर 1 वर्ष", "2-6 C पर 42 दिन"),
+            correctIndex = 1,
+            explanationEn = "Platelets lose viability if refrigerated; they must be stored at 20-24 C on a continuous agitator for up to 5 days.",
+            explanationHi = "प्लेटलेट्स को 20-24 C पर लगातार एजिटेटर पर 5 दिन तक रखा जाता है।",
+            optionNotesEn = listOf(
+                "A: Whole blood in CPDA-1.",
+                "B (Correct): Standard platelet storage condition.",
+                "C: Fresh Frozen Plasma (FFP) / Cryoprecipitate.",
+                "D: Packed RBCs in SAGM."
+            )
+        ),
+        QuestionItem(
+            id = "q_bb_02",
+            subjectId = "blood_banking",
+            chapterId = "bb_abo_rh_crossmatch",
+            examCode = "ESIC_MLT",
+            examYear = 2022,
+            verificationStatus = VerificationStatus.MEMORY_BASED,
+            sourceLabel = "ESIC Exam Pattern • Memory-Based",
+            difficulty = DifficultyLevel.HARD,
+            questionEn = "In Major Crossmatching, which two components are mixed together?",
+            questionHi = "मेजर क्रॉसमैचिंग (Major Crossmatching) में किन दो घटकों को मिलाया जाता है?",
+            optionsEn = listOf("Donor serum + Recipient RBCs", "Donor RBCs + Recipient serum", "Donor plasma + Recipient plasma", "Donor RBCs + Anti-A serum"),
+            optionsHi = listOf("दाता का सीरम + प्राप्तकर्ता की RBCs", "दाता की RBCs + प्राप्तकर्ता का सीरम", "दाता का प्लाज्मा + प्राप्तकर्ता का प्लाज्मा", "दाता की RBCs + एंटी-A सीरम"),
+            correctIndex = 1,
+            explanationEn = "Major crossmatch tests Donor's Red Cells against Recipient's Serum to prevent fatal hemolytic transfusion reactions.",
+            explanationHi = "मेजर क्रॉसमैच में दाता (Donor) की लाल रक्त कोशिकाओं को प्राप्तकर्ता (Recipient) के सीरम के साथ मिलाया जाता है।",
+            optionNotesEn = listOf(
+                "A: This is Minor Crossmatching.",
+                "B (Correct): Major Crossmatch = Donor Cells + Patient Serum.",
+                "C: Invalid crossmatch combination.",
+                "D: This is Forward ABO grouping."
+            )
+        ),
+        QuestionItem(
+            id = "q_inst_01",
+            subjectId = "lab_instruments",
+            chapterId = "inst_microscope_photometry_centrifuge",
+            examCode = "MP_GROUP_5",
+            examYear = 2023,
+            verificationStatus = VerificationStatus.MEMORY_BASED,
+            sourceLabel = "MP Group 5 Pattern • Memory-Based Recall",
+            difficulty = DifficultyLevel.MODERATE,
+            questionEn = "What is the approximate refractive index of Cedarwood oil used with the 100x oil immersion objective?",
+            questionHi = "100x ऑयल इमर्शन ऑब्जेक्टिव के साथ प्रयुक्त सीडरवुड ऑयल का अपवर्तनांक (Refractive Index) लगभग कितना होता है?",
+            optionsEn = listOf("1.000", "1.333", "1.515", "2.417"),
+            optionsHi = listOf("1.000", "1.333", "1.515", "2.417"),
+            correctIndex = 2,
+            explanationEn = "Cedarwood oil has an RI of ~1.515, matching crown glass slide (1.515) so light rays do not bend away from the objective lens.",
+            explanationHi = "सीडरवुड ऑयल का अपवर्तनांक 1.515 होता है जो कांच की स्लाइड के बराबर होता है जिससे प्रकाश का अपवर्तन नहीं होता।",
+            optionNotesEn = listOf(
+                "A: Refractive index of air.",
+                "B: Refractive index of water.",
+                "C (Correct): Matches glass slide RI (~1.515).",
+                "D: Refractive index of diamond."
+            )
+        ),
+        QuestionItem(
+            id = "q_qc_01",
+            subjectId = "lab_qc_qa",
+            chapterId = "qc_westgard_lj_nabl",
+            examCode = "AIIMS_CRE",
+            examYear = 2024,
+            verificationStatus = VerificationStatus.PRACTICE_BANK,
+            sourceLabel = "EXAMprep High-Yield Practice Bank",
+            difficulty = DifficultyLevel.EXAM_LEVEL,
+            questionEn = "Which ISO standard specifically governs quality and competence accreditation of Medical Laboratories (NABL)?",
+            questionHi = "मेडिकल प्रयोगशालाओं (NABL) की गुणवत्ता और दक्षता हेतु कौन सा ISO मानक लागू होता है?",
+            optionsEn = listOf("ISO 9001", "ISO 14001", "ISO 15189", "ISO 22000"),
+            optionsHi = listOf("ISO 9001", "ISO 14001", "ISO 15189", "ISO 22000"),
+            correctIndex = 2,
+            explanationEn = "ISO 15189 specifies requirements for quality and competence in medical laboratories.",
+            explanationHi = "ISO 15189 विशेष रूप से मेडिकल लेबोरेटरी की गुणवत्ता और NABL मान्यता का मानक है।",
+            optionNotesEn = listOf(
+                "A: General Quality Management System.",
+                "B: Environmental management.",
+                "C (Correct): Medical Laboratories quality & competence.",
+                "D: Food safety management."
+            )
+        ),
+        QuestionItem(
+            id = "q_bmw_01",
+            subjectId = "lab_safety_bmw",
+            chapterId = "safety_bmw_rules_2016",
+            examCode = "MP_GROUP_5",
+            examYear = 2023,
+            verificationStatus = VerificationStatus.MEMORY_BASED,
+            sourceLabel = "MP Group 5 Pattern • Memory-Based Recall",
+            difficulty = DifficultyLevel.EASY,
+            questionEn = "According to BMW Management Rules 2016 (India), discarded blood bags and microbiology culture plates are disposed in which color bag?",
+            questionHi = "बायोमेडिकल वेस्ट नियम 2016 के अनुसार उपयोग किए गए ब्लड बैग और माइक्रोबायोलॉजी कल्चर प्लेट किस रंग के बैग में डाले जाते हैं?",
+            optionsEn = listOf("Red bag", "Yellow bag", "White translucent container", "Blue cardboard box"),
+            optionsHi = listOf("लाल बैग", "पीला बैग", "सफेद पारदर्शी डिब्बा", "नीला बॉक्स"),
+            correctIndex = 1,
+            explanationEn = "Human anatomical waste, soiled bandages, blood bags, and laboratory microbiology cultures go into the YELLOW non-chlorinated bag.",
+            explanationHi = "ब्लड बैग, कल्चर प्लेट्स और रक्त से सना कचरा पीले बैग में डाला जाता है।",
+            optionNotesEn = listOf(
+                "A: Recyclable contaminated plastics (gloves, IV tubes, vacutainers).",
+                "B (Correct): Yellow bag for anatomical, soiled, blood bags, and lab cultures.",
+                "C: Sharps (needles, blades, lancets).",
+                "D: Glassware (slides, broken ampoules/vials)."
+            )
+        ),
+        QuestionItem(
+            id = "q_bmw_02",
+            subjectId = "lab_safety_bmw",
+            chapterId = "safety_bmw_rules_2016",
+            examCode = "NHM_STATE",
+            examYear = 2023,
+            verificationStatus = VerificationStatus.PRACTICE_BANK,
+            sourceLabel = "EXAMprep High-Yield Practice Bank",
+            difficulty = DifficultyLevel.MODERATE,
+            questionEn = "Which concentration of Sodium Hypochlorite is recommended for disinfecting a laboratory blood spill?",
+            questionHi = "प्रयोगशाला में रक्त गिरने (Blood Spill) को कीटाणुरहित करने हेतु सोडियम हाइपोक्लोराइट की कितनी सांद्रता अनुशंसित है?",
+            optionsEn = listOf("0.01%", "1%", "10% pure chlorine", "70%"),
+            optionsHi = listOf("0.01%", "1%", "10%", "70%"),
+            correctIndex = 1,
+            explanationEn = "Freshly prepared 1% Sodium Hypochlorite (10,000 ppm available chlorine) with 20-30 min contact time is standard for blood spills.",
+            explanationHi = "रक्त स्पिल के लिए ताजा बना 1% सोडियम हाइपोक्लोराइट 20-30 मिनट तक उपयोग किया जाता है।",
+            optionNotesEn = listOf(
+                "A: Too dilute to inactivate HBV/HIV.",
+                "B (Correct): Standard WHO/NACO blood spill disinfectant concentration.",
+                "C: Corrosive excess; household bleach is diluted 1:10 to reach ~0.5-1%.",
+                "D: 70% is used for isopropyl/ethyl alcohol skin antisepsis."
+            )
+        ),
+        QuestionItem(
+            id = "q_anat_01",
+            subjectId = "anatomy_physiology",
+            chapterId = "anat_systems_overview",
+            examCode = "RRB_LAB_TECH",
+            examYear = 2024,
+            verificationStatus = VerificationStatus.PRACTICE_BANK,
+            sourceLabel = "EXAMprep High-Yield Practice Bank",
+            difficulty = DifficultyLevel.EASY,
+            questionEn = "What is the normal arterial blood pH range in a healthy human adult?",
+            questionHi = "एक स्वस्थ वयस्क मानव में धमनी रक्त (Arterial Blood) का सामान्य pH स्तर क्या होता है?",
+            optionsEn = listOf("6.80 - 7.00", "7.00 - 7.20", "7.35 - 7.45", "7.60 - 7.80"),
+            optionsHi = listOf("6.80 - 7.00", "7.00 - 7.20", "7.35 - 7.45", "7.60 - 7.80"),
+            correctIndex = 2,
+            explanationEn = "Arterial blood is slightly alkaline with a tightly regulated pH of 7.35 to 7.45.",
+            explanationHi = "धमनी रक्त हल्का क्षारीय होता है जिसका सामान्य pH 7.35 से 7.45 के बीच होता है।",
+            optionNotesEn = listOf(
+                "A: Severe life-threatening acidosis.",
+                "B: Acidemia.",
+                "C (Correct): Normal physiological arterial blood pH.",
+                "D: Severe alkalosis."
+            )
+        ),
+        QuestionItem(
+            id = "q_gen_01",
+            subjectId = "medical_genetics",
+            chapterId = "genetics_dna_pcr_chromosomes",
+            examCode = "AIIMS_CRE",
+            examYear = 2024,
+            verificationStatus = VerificationStatus.PRACTICE_BANK,
+            sourceLabel = "EXAMprep High-Yield Practice Bank",
+            difficulty = DifficultyLevel.MODERATE,
+            questionEn = "Which thermostable enzyme is essential for the extension step (72 C) of Polymerase Chain Reaction (PCR)?",
+            questionHi = "पॉलीमरेज चेन रिएक्शन (PCR) के एक्सटेंशन चरण (72 C) के लिए कौन सा ताप-स्थिर एंजाइम आवश्यक है?",
+            optionsEn = listOf("RNA Helicase", "Taq DNA Polymerase", "DNA Ligase", "Reverse Transcriptase"),
+            optionsHi = listOf("RNA हेलिकेज", "Taq DNA पॉलीमरेज", "DNA लाइगेज", "रिवर्स ट्रांसक्रिपटेज"),
+            correctIndex = 1,
+            explanationEn = "Taq DNA Polymerase isolated from Thermus aquaticus survives 95 C denaturation and extends primers optimally at 72 C.",
+            explanationHi = "थर्मस एक्वाटिकस से प्राप्त Taq DNA पॉलीमरेज 95 C पर भी नष्ट नहीं होता और 72 C पर DNA संश्लेषण करता है।",
+            optionNotesEn = listOf(
+                "A: Unwinds RNA.",
+                "B (Correct): Heat-stable DNA polymerase for PCR.",
+                "C: Seals nicks between Okazaki fragments.",
+                "D: Converts RNA to cDNA in RT-PCR."
+            )
+        ),
+        QuestionItem(
+            id = "q_comp_01",
+            subjectId = "computer_knowledge",
+            chapterId = "comp_basics_lis_ms_office",
+            examCode = "MP_GROUP_5",
+            examYear = 2023,
+            verificationStatus = VerificationStatus.MEMORY_BASED,
+            sourceLabel = "MP Group 5 Pattern • Non-Tech Recall",
+            difficulty = DifficultyLevel.EASY,
+            questionEn = "In Laboratory Information Systems (LIS) and MS Office, which keyboard shortcut is used to 'Undo' the last action?",
+            questionHi = "कंप्यूटर एवं एमएस ऑफिस में अंतिम कार्य को 'Undo' करने के लिए किस शॉर्टकट कुंजी का उपयोग किया जाता है?",
+            optionsEn = listOf("Ctrl + Y", "Ctrl + Z", "Ctrl + X", "Ctrl + U"),
+            optionsHi = listOf("Ctrl + Y", "Ctrl + Z", "Ctrl + X", "Ctrl + U"),
+            correctIndex = 1,
+            explanationEn = "Ctrl + Z undoes the previous action; Ctrl + Y redoes it.",
+            explanationHi = "Ctrl + Z का उपयोग Undo और Ctrl + Y का उपयोग Redo के लिए होता है।",
+            optionNotesEn = listOf(
+                "A: Redo.",
+                "B (Correct): Undo.",
+                "C: Cut.",
+                "D: Underline."
+            )
+        ),
+        QuestionItem(
+            id = "q_math_01",
+            subjectId = "reasoning_math",
+            chapterId = "math_ratio_percent_logic",
+            examCode = "RRB_LAB_TECH",
+            examYear = 2024,
+            verificationStatus = VerificationStatus.PRACTICE_BANK,
+            sourceLabel = "EXAMprep Lab Aptitude Bank",
+            difficulty = DifficultyLevel.MODERATE,
+            questionEn = "To prepare 200 mL of 70% ethyl alcohol from 100% absolute alcohol, how much absolute alcohol is required?",
+            questionHi = "100% एब्सोल्यूट अल्कोहल से 200 mL (70%) एथिल अल्कोहल बनाने के लिए कितना एब्सोल्यूट अल्कोहल चाहिए?",
+            optionsEn = listOf("70 mL", "120 mL", "140 mL", "160 mL"),
+            optionsHi = listOf("70 mL", "120 mL", "140 mL", "160 mL"),
+            correctIndex = 2,
+            explanationEn = "Using C1V1 = C2V2: 100 * V1 = 70 * 200 => V1 = 140 mL absolute alcohol + 60 mL distilled water.",
+            explanationHi = "C1V1 = C2V2 सूत्र से: 100 x V1 = 70 x 200 => V1 = 140 mL अल्कोहल + 60 mL आसुत जल।",
+            optionNotesEn = listOf(
+                "A: That makes 100 mL of 70% alcohol.",
+                "B: Makes 60% alcohol.",
+                "C (Correct): 140 mL alcohol + 60 mL water = 200 mL of 70%.",
+                "D: Makes 80% alcohol."
+            )
+        ),
+        QuestionItem(
+            id = "q_gk_01",
+            subjectId = "general_knowledge",
+            chapterId = "gk_india_mp_health",
+            examCode = "MP_GROUP_5",
+            examYear = 2023,
+            verificationStatus = VerificationStatus.PRACTICE_BANK,
+            sourceLabel = "EXAMprep Health GK Bank",
+            difficulty = DifficultyLevel.EASY,
+            questionEn = "Where is the National Institute of Virology (NIV) of India located?",
+            questionHi = "भारत का राष्ट्रीय विषाणु विज्ञान संस्थान (NIV) कहाँ स्थित है?",
+            optionsEn = listOf("New Delhi", "Pune", "Hyderabad", "Bhopal"),
+            optionsHi = listOf("नई दिल्ली", "पुणे", "हैदराबाद", "भोपाल"),
+            correctIndex = 1,
+            explanationEn = "ICMR-National Institute of Virology (NIV) is located in Pune, Maharashtra.",
+            explanationHi = "ICMR का राष्ट्रीय विषाणु विज्ञान संस्थान (NIV) पुणे, महाराष्ट्र में स्थित है।",
+            optionNotesEn = listOf(
+                "A: ICMR Headquarters & AIIMS.",
+                "B (Correct): NIV Pune.",
+                "C: NIN (National Institute of Nutrition).",
+                "D: Capital of Madhya Pradesh."
+            )
+        )
+    )
+}
